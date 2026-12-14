@@ -1,3 +1,28 @@
 from django.db import models
 
-# Create your models here.
+
+class Course(models.Model):
+    name = models.CharField(max_length=150, verbose_name="название")
+    preview = models.ImageField(upload_to="courses/previews/", null=True, blank=True, verbose_name="превью (картинка)")
+    descriptions = models.TextField(blank=True, null=True, verbose_name="описание")
+
+    class Meta:
+        verbose_name = "курс"
+        verbose_name_plural = "курсы"
+
+    def __str__(self):
+        return self.name
+
+
+class Lesson(models.Model):
+    name = models.CharField(max_length=150, verbose_name="название")
+    descriptions = models.TextField(blank=True, null=True, verbose_name="описание")
+    preview = models.ImageField(upload_to="lessons/previews/", null=True, blank=True, verbose_name="превью (картинка)")
+    video_url = models.URLField(blank=True, null=True, verbose_name="ссылка на видео")
+
+    class Meta:
+        verbose_name = "урок"
+        verbose_name_plural = "уроки"
+
+    def __str__(self):
+        return self.name

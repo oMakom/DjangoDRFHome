@@ -22,8 +22,8 @@ from django.urls import include, path
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path('', include('mailings.urls', namespace='mailings')),
-    path('users/', include('users.urls', namespace='users'))
+    path("", include("courses.urls", namespace="courses")),
+    path("users/", include("users.urls", namespace="users")),
 ]
 
 if settings.DEBUG:
