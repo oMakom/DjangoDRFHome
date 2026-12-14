@@ -1,7 +1,12 @@
-from django.urls import path
-
+from rest_framework.routers import SimpleRouter
 from courses.apps import CoursesConfig
+from courses.views import CourseViewSet
 
 app_name = CoursesConfig.name
 
+router = SimpleRouter()
+router.register(r"", CourseViewSet)
+
 urlpatterns = []
+
+urlpatterns += router.urls
