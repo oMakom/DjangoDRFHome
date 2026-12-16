@@ -1,7 +1,14 @@
 from django.urls import path
 from rest_framework.routers import SimpleRouter
 from courses.apps import CoursesConfig
-from courses.views import CourseViewSet, LessonCreateAPIView, LessonUpdateAPIView, LessonListAPIView,  LessonDestroyAPIView, LessonRetrieveAPIView
+from courses.views import (
+    CourseViewSet,
+    LessonCreateAPIView,
+    LessonUpdateAPIView,
+    LessonListAPIView,
+    LessonDestroyAPIView,
+    LessonRetrieveAPIView,
+)
 
 app_name = CoursesConfig.name
 
