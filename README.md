@@ -2,6 +2,24 @@
 
 Проект подготовлен на Django с использованием PostgreSQL.
 
+# Клонируем репозиторий
+git clone https://github.com/oMakom/DjangoDRFHome.git
+
+# Устанавливаем зависимости через Poetry
+poetry install
+
+# Настраиваем переменные окружения:
+создайте .env в корне по образцу .env.example и пропишите SECRET_KEY и настройки БД
+
+# Применяем миграции
+py manage.py migrate
+
+# Создаём суперпользователя
+py manage.py createsuperuser
+
+# Запускаем сервер разработки
+py manage.py runserver
+
 ## Описание проекта
 
 Бэкенд-сервер для LMS-системы (платформа онлайн-обучения) в формате SPA: сервер возвращает клиенту JSON-структуры. 
