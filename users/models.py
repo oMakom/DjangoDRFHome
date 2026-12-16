@@ -7,8 +7,8 @@ class User(AbstractUser):
     phone_number = models.CharField(
         max_length=15, verbose_name="Номер Телефона", blank=True, null=True, help_text="Введите номер телефона"
     )
-    country = models.CharField(
-        max_length=50, verbose_name="Страна", blank=True, null=True, help_text="Введите страну проживания"
+    city  = models.CharField(
+        max_length=50, verbose_name="Город", blank=True, null=True, help_text="Введите город проживания"
     )
     avatar = models.ImageField(
         upload_to="users/avatars", verbose_name="Аватар", blank=True, null=True, help_text="Загрузите свой аватар"
