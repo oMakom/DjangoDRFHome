@@ -15,6 +15,7 @@ class Course(models.Model):
 
 
 class Lesson(models.Model):
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name="lessons", verbose_name="курс")
     name = models.CharField(max_length=150, verbose_name="название")
     descriptions = models.TextField(blank=True, null=True, verbose_name="описание")
     preview = models.ImageField(upload_to="lessons/previews/", null=True, blank=True, verbose_name="превью (картинка)")
