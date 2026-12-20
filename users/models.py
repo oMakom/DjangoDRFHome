@@ -26,8 +26,12 @@ class User(AbstractUser):
     def __str__(self):
         return self.email
 
+
 class Payment(models.Model):
-    PAYMENT_METHOD_CHOICES = [("cash", "наличные"), ("transfer", "перевод на счет"),]
+    PAYMENT_METHOD_CHOICES = [
+        ("cash", "наличные"),
+        ("transfer", "перевод на счет"),
+    ]
 
     user = models.ForeignKey(
         User,

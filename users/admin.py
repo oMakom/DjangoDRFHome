@@ -9,6 +9,7 @@ class UserAdmin(admin.ModelAdmin):
     list_filter = ("username", "email")
     search_fields = ("username", "email")
 
+
 @admin.register(Payment)
 class PaymentAdmin(admin.ModelAdmin):
     list_display = ("user", "payment_date", "paid_course", "paid_lesson", "amount", "payment_method")
