@@ -1,4 +1,9 @@
+from django.urls import path
 from rest_framework.routers import SimpleRouter
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
 
 from users.views import UserViewSet, PaymentViewSet
 from users.apps import UsersConfig
@@ -9,6 +14,9 @@ router = SimpleRouter()
 router.register(r"payments", PaymentViewSet)
 router.register(r"", UserViewSet)
 
-urlpatterns = []
+urlpatterns = [
+    path('login/', TokenObtainPairView.as_view(), name='login'),
+    path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh')
+]
 
 urlpatterns += router.urls
