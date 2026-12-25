@@ -15,8 +15,8 @@ router.register(r"payments", PaymentViewSet)
 router.register(r"", UserViewSet)
 
 urlpatterns = [
-    path('login/', TokenObtainPairView.as_view(), name='login'),
-    path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path("login/", TokenObtainPairView.as_view(), name="login"),
+    path("token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
     path("register/", UserRegisterAPIView.as_view(), name="register"),
 ]
 

@@ -3,8 +3,13 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 
 from users.models import User, Payment
 from users.permissions import IsOwner
-from users.serializers import UserWithPaymentsSerializer, PaymentSerializer, UserRegisterSerializer, UserSerializer, \
-    UserPublicSerializer
+from users.serializers import (
+    UserWithPaymentsSerializer,
+    PaymentSerializer,
+    UserRegisterSerializer,
+    UserSerializer,
+    UserPublicSerializer,
+)
 
 
 class UserViewSet(viewsets.ModelViewSet):

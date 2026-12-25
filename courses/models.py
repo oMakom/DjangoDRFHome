@@ -15,6 +15,7 @@ class Course(models.Model):
         verbose_name="владелец",
         help_text="создатель курса",
     )
+
     class Meta:
         verbose_name = "курс"
         verbose_name_plural = "курсы"

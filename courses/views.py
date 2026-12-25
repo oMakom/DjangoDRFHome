@@ -33,7 +33,10 @@ class CourseViewSet(viewsets.ModelViewSet):
 class LessonCreateAPIView(CreateAPIView):
     queryset = Lesson.objects.all()
     serializer_class = LessonSerializer
-    permission_classes = [IsAuthenticated, ~IsModer,]
+    permission_classes = [
+        IsAuthenticated,
+        ~IsModer,
+    ]
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
