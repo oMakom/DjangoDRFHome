@@ -51,5 +51,6 @@ class UserRegisterSerializer(serializers.ModelSerializer):
         password = validated_data.pop("password")
         user = User(**validated_data)
         user.set_password(password)
+        user.username = user.email  # username заполняем email'ом, чтобы база не ругалась
         user.save()
         return user
