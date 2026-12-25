@@ -20,12 +20,14 @@ class PaymentHistorySerializer(serializers.ModelSerializer):
         fields = ["id", "payment_date", "paid_course", "paid_lesson", "amount", "payment_method"]
 
 
-class UserSerializer(serializers.ModelSerializer):
+class UserWithPaymentsSerializer(serializers.ModelSerializer):
     payments = serializers.SerializerMethodField()
 
     def get_payments(self, obj):
-        payments = obj.payments.all()[:5]  # последние 5
-        return PaymentHistorySerializer(payments, many=True).data
+        request = self.context.get("request")
+        if request and request.user == obj:
+            return PaymentHistorySerializer(obj.payments.all()[:5], many=True).data
+        return []
 
     class Meta:
         model = User
@@ -54,3 +56,26 @@ class UserRegisterSerializer(serializers.ModelSerializer):
         user.username = user.email  # username заполняем email'ом, чтобы база не ругалась
         user.save()
         return user
+
+
+class UserSerializer(serializers.ModelSerializer):
+    """Полный профиль — сам владелец."""
+
+    payments = serializers.SerializerMethodField()
+
+    def get_payments(self, obj):
+        payments = obj.payments.all().order_by("-payment_date")[:5]
+        return PaymentHistorySerializer(payments, many=True).data
+
+    class Meta:
+        model = User
+        fields = ("id", "email", "username", "last_name", "phone_number", "city", "avatar", "payments")
+        read_only_fields = ("email",)
+
+
+class UserPublicSerializer(serializers.ModelSerializer):
+    """Общая информация — чужой профиль."""
+
+    class Meta:
+        model = User
+        fields = ("id", "email", "username", "phone_number", "city", "avatar")
