@@ -46,3 +46,21 @@ class Lesson(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class Subscription(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="subscriptions",
+        verbose_name="пользователь",
+    )
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name="subscriptions", verbose_name="курс",)
+
+    class Meta:
+        verbose_name = "подписка"
+        verbose_name_plural = "подписки"
+        # пользователь не может дважды подписаться на один курс
+        constraints = [
+            models.UniqueConstraint(fields=("user", "course"), name="unique_user_course_subscription"),
+        ]
+
+    def __str__(self):
+        return f"{self.user} → {self.course}"
