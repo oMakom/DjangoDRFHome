@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
 from courses.models import Course, Lesson
+from courses.validators import YouTubeLinkValidator
 
 
 class LessonSerializer(serializers.ModelSerializer):
@@ -8,6 +9,10 @@ class LessonSerializer(serializers.ModelSerializer):
         model = Lesson
         fields = "__all__"
         extra_kwargs = {"owner": {"read_only": True}}
+        validators = [
+            YouTubeLinkValidator(field="video_url"),
+            YouTubeLinkValidator(field="descriptions"),
+        ]
 
 
 class CourseSerializer(serializers.ModelSerializer):
@@ -21,3 +26,4 @@ class CourseSerializer(serializers.ModelSerializer):
         model = Course
         fields = "__all__"
         extra_kwargs = {"owner": {"read_only": True}}
+        validators = [YouTubeLinkValidator(field="descriptions")]
